@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>漢字學習 · Hán Tự Học Tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;900&family=Noto+Serif+SC:wght@300;400;700&family=Ma+Shan+Zheng&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1008;
+    --paper: #f5edd6;
+    --paper-dark: #e8dbbe;
+    --vermillion: #c0392b;
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --jade: #2e6b4f;
+    --jade-light: #3d8a63;
+    --ink-wash: #3d2b1a;
+    --ink-light: #6b4c2a;
+    --shadow: rgba(26,16,8,0.15);
+    --glow: rgba(184,134,11,0.2);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Parchment texture overlay */
+  body::before {
+    content:'';
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.6;
+  }
+
+  /* Bamboo border decoration left */
+  body::after {
+    content:'';
+    position:fixed; left:0; top:0; width:8px; height:100vh;
+    background: repeating-linear-gradient(to bottom, var(--jade) 0px, var(--jade-light) 40px, var(--jade) 42px, var(--ink-wash) 44px, var(--jade) 46px);
+    z-index:100;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative; z-index:10;
+    text-align: center;
+    padding: 32px 20px 24px;
+    background: linear-gradient(180deg, rgba(26,16,8,0.08) 0%, transparent 100%);
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .header-seal {
+    width: 70px; height: 70px;
+    border: 3px solid var(--vermillion);
+    border-radius: 4px;
+    display: inline-flex; align-items:center; justify-content:center;
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 2.2rem; color: var(--vermillion);
+    transform: rotate(-5deg);
+    margin-bottom: 10px;
+    box-shadow: inset 0 0 12px rgba(192,57,43,0.15), 3px 3px 8px var(--shadow);
+    background: rgba(255,255,255,0.4);
+    letter-spacing:-2px;
+  }
+
+  h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--ink-wash);
+    letter-spacing: 0.15em;
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.6);
+  }
+
+  .subtitle {
+    font-size: 0.78rem; color: var(--ink-light);
+    letter-spacing: 0.3em; margin-top: 4px;
+    font-weight: 300;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: relative; z-index:10;
+    display: flex; justify-content: center; gap: 6px;
+    padding: 14px 20px;
+    background: var(--ink-wash);
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--paper);
+    padding: 8px 18px; border-radius: 2px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 0.8rem; cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+
+  .nav-btn::before {
+    content:''; position:absolute; inset:0;
+    background: var(--gold); transform: scaleX(0);
+    transform-origin: left; transition: transform 0.25s;
+    z-index:-1;
+  }
+
+  .nav-btn:hover::before, .nav-btn.active::before { transform: scaleX(1); }
+  .nav-btn:hover, .nav-btn.active { color: var(--ink); border-color: var(--gold); font-weight:600; }
+
+  /* ===== MAIN ===== */
+  main {
+    position: relative; z-index:5;
+    max-width: 960px; margin: 0 auto;
+    padding: 30px 24px 60px;
+  }
+
+  /* Decorative section divider */
+  .section-title {
+    text-align:center; margin-bottom:24px;
+    position:relative;
+  }
+  .section-title h2 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.4rem; font-weight:700;
+    color: var(--ink-wash); display:inline-block;
+    padding: 0 24px; background: var(--paper);
+    position:relative; z-index:2;
+  }
+  .section-title::before {
+    content:'';position:absolute;top:50%;left:0;right:0;height:1px;
+    background:linear-gradient(to right, transparent, var(--gold), transparent);
+    z-index:1;
+  }
+  .section-title .hanzi-deco {
+    font-family:'Ma Shan Zheng',cursive;
+    font-size:1rem; color:var(--vermillion); margin:0 8px; opacity:0.7;
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background: rgba(255,255,255,0.55);
+    border: 1px solid var(--paper-dark);
+    border-radius: 4px;
+    padding: 24px;
+    box-shadow: 0 2px 16px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.8);
+    position: relative;
+  }
+
+  .card::before {
+    content:'';position:absolute;top:4px;left:4px;right:-4px;bottom:-4px;
+    border:1px solid var(--paper-dark); border-radius:4px; z-index:-1;
+    opacity:0.5;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { display:none; }
+  .screen.active { display:block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+  /* ===== HOME SCREEN ===== */
+  .stats-grid {
+    display:grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap:16px;
+    margin-bottom: 28px;
+  }
+
+  .stat-box {
+    background: rgba(255,255,255,0.6);
+    border: 1px solid var(--paper-dark);
+    border-top: 3px solid var(--gold);
+    padding: 16px; text-align:center; border-radius:3px;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .stat-box .num { font-family:'Noto Serif KR',serif; font-size:2rem; font-weight:900; color:var(--vermillion); }
+  .stat-box .lbl { font-size:0.72rem; color:var(--ink-light); letter-spacing:0.1em; margin-top:2px; }
+
+  .mode-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:16px;
+  }
+
+  .mode-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(245,237,214,0.9));
+    border: 1px solid var(--paper-dark);
+    border-radius: 4px; padding: 22px 18px;
+    cursor: pointer; text-align:center;
+    transition: all 0.3s; position:relative; overflow:hidden;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+
+  .mode-card::after {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, var(--jade), var(--jade-light));
+    opacity:0; transition:opacity 0.3s;
+  }
+
+  .mode-card:hover::after { opacity:0.08; }
+  .mode-card:hover { transform:translateY(-3px); box-shadow:0 6px 20px var(--shadow); border-color:var(--gold); }
+
+  .mode-card .icon {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 2.8rem; color: var(--ink-wash);
+    display:block; margin-bottom: 10px;
+    text-shadow: 2px 2px 4px var(--shadow);
+  }
+
+  .mode-card h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1rem; font-weight:700; color:var(--ink-wash);
+    margin-bottom: 6px;
+  }
+
+  .mode-card p { font-size:0.75rem; color:var(--ink-light); line-height:1.5; }
+
+  /* ===== FLASHCARD ===== */
+  .flashcard-wrap {
+    perspective: 1200px;
+    height: 280px; cursor: pointer; margin: 20px auto;
+    max-width: 500px;
+  }
+
+  .flashcard {
+    width:100%; height:100%;
+    position:relative; transform-style:preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .flashcard.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position:absolute; inset:0;
+    backface-visibility: hidden;
+    background: linear-gradient(135deg, rgba(255,255,255,0.85), var(--paper));
+    border: 2px solid var(--gold);
+    border-radius: 6px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:24px;
+    box-shadow: 0 4px 24px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+
+  .card-face.back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, var(--ink-wash), #2a1a0a);
+    border-color: var(--gold);
+    color: var(--paper);
+  }
+
+  .card-hanzi {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 7rem; line-height:1;
+    color: var(--ink);
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+    user-select:none;
+  }
+
+  .card-hint { font-size:0.75rem; color:var(--ink-light); letter-spacing:0.2em; margin-top:8px; }
+
+  .card-back-hanzi {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 3.5rem; color: var(--gold-light);
+  }
+
+  .card-back-info { text-align:center; margin-top:12px; }
+  .card-back-info .reading { font-size:1.3rem; font-weight:600; color:var(--paper); margin-bottom:4px; }
+  .card-back-info .meaning { font-size:0.9rem; color: rgba(245,237,214,0.8); }
+  .card-back-info .example { font-size:0.78rem; color:rgba(245,237,214,0.6); margin-top:8px; font-style:italic; }
+
+  .fc-controls {
+    display:flex; justify-content:center; gap:12px; margin-top:16px; flex-wrap:wrap;
+  }
+
+  .btn {
+    padding:10px 22px; border:none; border-radius:3px; cursor:pointer;
+    font-family:'Noto Serif KR',serif; font-size:0.85rem; font-weight:600;
+    letter-spacing:0.08em; transition: all 0.2s;
+  }
+
+  .btn-again { background:var(--vermillion); color:white; }
+  .btn-hard { background:#c0821f; color:white; }
+  .btn-good { background:var(--jade); color:white; }
+  .btn-easy { background:#1a6b3a; color:white; }
+  .btn-primary { background:var(--ink-wash); color:var(--paper); }
+  .btn-secondary { background:transparent; border:1px solid var(--ink-wash); color:var(--ink-wash); }
+
+  .btn:hover { transform:translateY(-2px); opacity:0.9; box-shadow:0 4px 12px var(--shadow); }
+
+  .fc-progress {
+    text-align:center; font-size:0.78rem; color:var(--ink-light);
+    margin-top:10px; letter-spacing:0.1em;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-question {
+    text-align:center; margin-bottom:24px;
+  }
+
+  .quiz-hanzi {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 6rem; color:var(--ink);
+    display:block;
+    text-shadow: 2px 2px 4px var(--shadow);
+  }
+
+  .quiz-prompt { font-size:0.85rem; color:var(--ink-light); letter-spacing:0.15em; margin-top:6px; }
+
+  .quiz-options {
+    display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px;
+  }
+
+  .quiz-opt {
+    padding: 16px 12px;
+    background: rgba(255,255,255,0.7);
+    border: 2px solid var(--paper-dark);
+    border-radius:4px; cursor:pointer; text-align:center;
+    font-family:'Noto Serif KR',serif; font-size:0.9rem;
+    transition: all 0.2s;
+  }
+
+  .quiz-opt:hover:not(:disabled) { border-color:var(--gold); background:rgba(255,255,255,0.95); transform:scale(1.02); }
+  .quiz-opt.correct { border-color:var(--jade); background:rgba(46,107,79,0.15); color:var(--jade); }
+  .quiz-opt.wrong { border-color:var(--vermillion); background:rgba(192,57,43,0.1); color:var(--vermillion); }
+  .quiz-opt:disabled { cursor:default; }
+
+  .quiz-feedback {
+    text-align:center; margin-top:16px; padding:12px;
+    border-radius:4px; font-family:'Noto Serif KR',serif;
+    font-size:0.95rem; display:none;
+  }
+
+  .quiz-feedback.show { display:block; animation: fadeIn 0.3s; }
+  .quiz-feedback.correct { background:rgba(46,107,79,0.12); color:var(--jade); border:1px solid var(--jade-light); }
+  .quiz-feedback.wrong { background:rgba(192,57,43,0.1); color:var(--vermillion); border:1px solid var(--vermillion); }
+
+  /* ===== WRITING ===== */
+  .writing-area {
+    display:flex; flex-direction:column; align-items:center; gap:16px;
+  }
+
+  .writing-target {
+    font-family:'Ma Shan Zheng',cursive;
+    font-size:5rem; color:rgba(0,0,0,0.08);
+    position:relative; display:inline-block;
+  }
+
+  .writing-canvas-wrap {
+    position:relative; border:2px solid var(--paper-dark);
+    background: rgba(255,255,255,0.8);
+    border-radius:4px; overflow:hidden;
+  }
+
+  canvas {
+    display:block; touch-action:none;
+  }
+
+  .grid-overlay {
+    position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px),
+      linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 100% 50%, 50% 100%, 25% 25%, 25% 25%;
+  }
+
+  /* ===== LIST SCREEN ===== */
+  .hanja-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:12px;
+  }
+
+  .hanja-item {
+    background:rgba(255,255,255,0.7);
+    border:1px solid var(--paper-dark);
+    border-radius:4px; padding:14px 8px; text-align:center; cursor:pointer;
+    transition:all 0.2s; position:relative;
+  }
+
+  .hanja-item:hover { border-color:var(--gold); transform:scale(1.05); box-shadow:0 4px 12px var(--shadow); }
+  .hanja-item .char { font-family:'Ma Shan Zheng',cursive; font-size:2.2rem; display:block; color:var(--ink); }
+  .hanja-item .reading { font-size:0.7rem; color:var(--jade); font-weight:600; margin-top:2px; }
+  .hanja-item .meaning { font-size:0.65rem; color:var(--ink-light); }
+
+  .mastery-dot {
+    position:absolute; top:6px; right:6px;
+    width:8px; height:8px; border-radius:50%;
+    background:var(--paper-dark);
+  }
+  .mastery-dot.lvl1 { background:#e5c07b; }
+  .mastery-dot.lvl2 { background:#d4a017; }
+  .mastery-dot.lvl3 { background:var(--jade-light); }
+  .mastery-dot.lvl4 { background:var(--jade); }
+
+  /* ===== DETAIL MODAL & OTHER MODALS ===== */
+  .modal-overlay {
+    position:fixed; inset:0; background:rgba(26,16,8,0.7); z-index:200;
+    display:flex; align-items:center; justify-content:center;
+    display:none; padding:20px;
+  }
+
+  .modal-overlay.open { display:flex; animation:fadeIn 0.3s; }
+
+  .modal {
+    background:var(--paper); max-width:420px; width:100%;
+    border:2px solid var(--gold); border-radius:6px;
+    padding:32px; position:relative;
+    box-shadow:0 16px 48px rgba(0,0,0,0.4);
+  }
+
+  .modal-close {
+    position:absolute; top:12px; right:16px;
+    background:none; border:none; font-size:1.4rem;
+    cursor:pointer; color:var(--ink-light);
+  }
+
+  .modal-hanzi {
+    font-family:'Ma Shan Zheng',cursive; font-size:6rem;
+    text-align:center; color:var(--ink); display:block;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.08);
+  }
+
+  .modal-info { margin-top:16px; }
+  .modal-info table { width:100%; border-collapse:collapse; }
+  .modal-info td { padding:8px 0; border-bottom:1px solid var(--paper-dark); font-size:0.85rem; }
+  .modal-info td:first-child { color:var(--ink-light); width:100px; font-weight:600; }
+  .modal-info .examples { margin-top:12px; padding:12px; background:rgba(0,0,0,0.04); border-radius:4px; }
+  .modal-info .examples h4 { font-size:0.78rem; color:var(--ink-light); letter-spacing:0.15em; margin-bottom:8px; }
+  .modal-info .examples p { font-size:0.85rem; line-height:2; }
+
+  /* Form controls within modals */
+  .form-group {
+    margin-bottom: 12px;
+    text-align: left;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  /* ===== PROGRESS SCREEN ===== */
+  .progress-ring-wrap { text-align:center; margin:16px 0; }
+  .bar-wrap { margin: 10px 0; }
+  .bar-label { display:flex; justify-content:space-between; font-size:0.78rem; color:var(--ink-light); margin-bottom:4px; }
+  .bar-track { height:10px; background:var(--paper-dark); border-radius:10px; overflow:hidden; }
+  .bar-fill { height:100%; background:linear-gradient(to right, var(--jade), var(--gold)); border-radius:10px; transition:width 0.6s ease; }
+
+  /* ===== SRS INDICATORS ===== */
+  .srs-badge {
+    display:inline-block; padding:2px 8px; border-radius:10px;
+    font-size:0.68rem; font-weight:700; letter-spacing:0.1em;
+  }
+  .srs-new { background:rgba(26,107,58,0.15); color:var(--jade); }
+  .srs-learning { background:rgba(192,82,31,0.15); color:#c05210; }
+  .srs-review { background:rgba(184,134,11,0.15); color:var(--gold); }
+  .srs-mastered { background:rgba(46,107,79,0.15); color:var(--jade); }
+
+  /* ===== SCORE LOG ===== */
+  .log-table { width:100%; border-collapse:collapse; font-size:0.8rem; margin-top:12px; }
+  .log-table th { background:var(--ink-wash); color:var(--paper); padding:8px 10px; text-align:left; font-weight:600; letter-spacing:0.1em; font-size:0.72rem; }
+  .log-table td { padding:8px 10px; border-bottom:1px solid var(--paper-dark); }
+  .log-table tr:hover td { background:rgba(255,255,255,0.5); }
+
+  /* ===== SHEETS LOG ===== */
+  .sheets-status {
+    text-align:center; padding:10px; border-radius:4px; font-size:0.8rem;
+    margin-top:12px; display:none;
+  }
+  .sheets-status.ok { display:block; background:rgba(46,107,79,0.12); color:var(--jade); border:1px solid var(--jade-light); }
+  .sheets-status.err { display:block; background:rgba(192,57,43,0.1); color:var(--vermillion); border:1px solid var(--vermillion); }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:600px) {
+    h1 { font-size:1.5rem; }
+    .quiz-options { grid-template-columns:1fr; }
+    .mode-grid { grid-template-columns:1fr 1fr; }
+    main { padding:16px 14px 50px; }
+  }
+
+  /* ===== DECORATIVE ELEMENTS ===== */
+  .orn { color:var(--gold); font-family:'Ma Shan Zheng',cursive; }
+  .level-badge {
+    display:inline-block; padding:4px 12px; border-radius:2px;
+    background:var(--vermillion); color:white;
+    font-size:0.75rem; font-weight:700; letter-spacing:0.1em;
+    font-family:'Noto Serif KR',serif;
+  }
+
+  .divider {
+    text-align:center; margin:20px 0;
+    color:var(--gold); font-family:'Ma Shan Zheng',cursive;
+    font-size:1.2rem; letter-spacing:1em; opacity:0.6;
+  }
+
+  .input-field {
+    width:100%; padding:10px 14px; border:1px solid var(--paper-dark);
+    border-radius:3px; font-family:'Noto Sans KR',sans-serif;
+    font-size:0.9rem; background:rgba(255,255,255,0.7);
+    color:var(--ink); transition:border-color 0.2s;
+    outline:none;
+  }
+  .input-field:focus { border-color:var(--gold); }
+
+  .tag { display:inline-block; padding:3px 10px; border-radius:2px; background:var(--paper-dark); font-size:0.72rem; margin:2px; }
+
+  .empty-state { text-align:center; padding:40px; color:var(--ink-light); }
+  .empty-state .big { font-family:'Ma Shan Zheng',cursive; font-size:3rem; opacity:0.3; display:block; }
+
+  /* Writing prompt */
+  .writing-prompt-char {
+    font-family:'Ma Shan Zheng',cursive;
+    font-size:4rem; color:rgba(0,0,0,0.12);
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    pointer-events:none; user-select:none;
+  }
+
+  .toast {
+    position:fixed; bottom:24px; right:24px; z-index:999;
+    background:var(--ink-wash); color:var(--paper);
+    padding:12px 20px; border-radius:4px;
+    font-size:0.82rem; border-left:3px solid var(--gold);
+    box-shadow:0 4px 20px rgba(0,0,0,0.3);
+    transform:translateY(80px); opacity:0;
+    transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+    max-width:300px;
+  }
+  .toast.show { transform:none; opacity:1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-seal">漢</div>
+  <h1>漢字學習 · 한자 학습</h1>
+  <p class="subtitle">대한검정회 한자급수자격검정 준비 · 學而時習之，不亦說乎</p>
+  <div style="margin-top:10px">
+    <span class="level-badge">8급 ~ 准5급</span>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showScreen('home')">🏠 Trang Chủ</button>
+  <button class="nav-btn" onclick="showScreen('list')">📜 Danh Sách</button>
+  <button class="nav-btn" onclick="showScreen('flashcard')">🃏 Flashcard</button>
+  <button class="nav-btn" onclick="showScreen('quiz')">📝 Kiểm Tra</button>
+  <button class="nav-btn" onclick="showScreen('writing')">✏️ Luyện Viết</button>
+  <button class="nav-btn" onclick="showScreen('progress')">📊 Tiến Trình</button>
+</nav>
+
+<main>
+
+<div id="screen-home" class="screen active">
+  <div class="section-title">
+    <h2><span class="hanzi-deco">☯</span> Tổng Quan <span class="hanzi-deco">☯</span></h2>
+  </div>
+
+  <div class="stats-grid" id="stats-grid">
+    <div class="stat-box"><div class="num" id="stat-total">0</div><div class="lbl">Tổng Hán Tự</div></div>
+    <div class="stat-box"><div class="num" id="stat-mastered">0</div><div class="lbl">Đã Thành Thạo</div></div>
+    <div class="stat-box"><div class="num" id="stat-due">0</div><div class="lbl">Cần Ôn Hôm Nay</div></div>
+    <div class="stat-box"><div class="num" id="stat-streak">0</div><div class="lbl">Ngày Liên Tiếp 🔥</div></div>
+  </div>
+
+  <div class="divider">— 〇 —</div>
+
+  <div class="section-title" style="margin-top:0">
+    <h2>Chọn Phương Thức Học</h2>
+  </div>
+
+  <div class="mode-grid">
+    <div class="mode-card" onclick="startMode('srs')">
+      <span class="icon">復</span>
+      <h3>Ôn Tập SRS</h3>
+      <p>Spaced Repetition thông minh, ôn đúng lúc để nhớ lâu</p>
+    </div>
+    <div class="mode-card" onclick="showScreen('flashcard')">
+      <span class="icon">學</span>
+      <h3>Flashcard</h3>
+      <p>Lật thẻ học từng Hán tự, luyện nhận biết nhanh</p>
+    </div>
+    <div class="mode-card" onclick="checkUserInfoBeforeQuiz('mc')">
+      <span class="icon">問</span>
+      <h3>Trắc Nghiệm</h3>
+      <p>Chọn đáp án đúng, luyện tập theo kiểu thi thật</p>
+    </div>
+    <div class="mode-card" onclick="checkUserInfoBeforeQuiz('reading')">
+      <span class="icon">音</span>
+      <h3>Thi Âm Đọc</h3>
+      <p>Nhập cách đọc Hán Việt & tiếng Hàn của chữ</p>
+    </div>
+    <div class="mode-card" onclick="showScreen('writing')">
+      <span class="icon">書</span>
+      <h3>Luyện Viết</h3>
+      <p>Vẽ Hán tự trên bảng, luyện thuộc nét bút</p>
+    </div>
+    <div class="mode-card" onclick="checkUserInfoBeforeQuiz('meaning')">
+      <span class="icon">義</span>
+      <h3>Thi Nghĩa</h3>
+      <p>Đoán ý nghĩa của Hán tự qua ngữ cảnh</p>
+    </div>
+  </div>
+
+  <div class="divider">— 〇 —</div>
+
+  <div id="due-review-banner" style="display:none" class="card" style="border-left:4px solid var(--vermillion); margin-top:0">
+    <p style="color:var(--vermillion);font-family:'Noto Serif KR',serif;font-weight:700">⏰ Bạn có <span id="due-count">0</span> Hán tự cần ôn tập hôm nay!</p>
+    <button class="btn btn-again" style="margin-top:10px" onclick="startMode('srs')">Bắt Đầu Ôn Ngay</button>
+  </div>
+</div>
+
+<div id="screen-list" class="screen">
+  <div class="section-title">
+    <h2><span class="hanzi-deco">☯</span> Danh Sách Hán Tự <span class="hanzi-deco">☯</span></h2>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+    <input class="input-field" id="search-input" placeholder="Tìm Hán tự, âm đọc, nghĩa..." oninput="filterList()" style="flex:1;min-width:180px">
+    <select class="input-field" id="filter-grade" onchange="filterList()" style="width:130px">
+      <option value="">Tất cả cấp</option>
+      <option value="8">8급</option>
+      <option value="7">7급</option>
+      <option value="6">6급</option>
+    </select>
+    <select class="input-field" id="filter-mastery" onchange="filterList()" style="width:140px">
+      <option value="">Tất cả trạng thái</option>
+      <option value="new">Mới</option>
+      <option value="learning">Đang học</option>
+      <option value="review">Ôn tập</option>
+      <option value="mastered">Thành thạo</option>
+    </select>
+  </div>
+
+  <div class="hanja-grid" id="hanja-grid"></div>
+</div>
+
+<div id="screen-flashcard" class="screen">
+  <div class="section-title">
+    <h2><span class="hanzi-deco">☯</span> Flashcard <span class="hanzi-deco">☯</span></h2>
+  </div>
+
+  <div style="text-align:center;margin-bottom:12px">
+    <label style="font-size:0.8rem;color:var(--ink-light);margin-right:8px">Bộ thẻ:</label>
+    <select class="input-field" id="fc-deck" style="width:200px;display:inline-block" onchange="initFlashcard()">
+      <option value="all">Tất cả</option>
+      <option value="due">Cần ôn hôm nay</option>
+      <option value="new">Mới chưa học</option>
+    </select>
+  </div>
+
+  <div class="flashcard-wrap" onclick="flipCard()">
+    <div class="flashcard" id="flashcard">
+      <div class="card-face front">
+        <span class="card-hanzi" id="fc-char">?</span>
+        <span class="card-hint">Nhấn để xem nghĩa</span>
+      </div>
+      <div class="card-face back">
+        <span class="card-back-hanzi" id="fc-char-back">?</span>
+        <div class="card-back-info">
+          <div class="reading" id="fc-reading">-</div>
+          <div class="meaning" id="fc-meaning">-</div>
+          <div class="example" id="fc-example">-</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-progress" id="fc-progress">0 / 0</div>
+
+  <div class="fc-controls" id="fc-buttons" style="display:none">
+    <button class="btn btn-again" onclick="rateCard(1)">😓 Quên<br><small>1 phút</small></button>
+    <button class="btn btn-hard" onclick="rateCard(2)">😐 Khó<br><small>10 phút</small></button>
+    <button class="btn btn-good" onclick="rateCard(3)">😊 Nhớ<br><small>1 ngày</small></button>
+    <button class="btn btn-easy" onclick="rateCard(4)">😁 Dễ<br><small>3 ngày</small></button>
+  </div>
+
+  <div style="text-align:center;margin-top:16px">
+    <button class="btn btn-secondary" onclick="initFlashcard()">🔄 Bắt Đầu Lại</button>
+  </div>
+</div>
+
+<div id="screen-quiz" class="screen">
+  <div class="section-title">
+    <h2><span class="hanzi-deco">☯</span> Kiểm Tra <span class="hanzi-deco">☯</span></h2>
+  </div>
+
+  <div id="quiz-setup" class="card">
+    <h3 style="font-family:'Noto Serif KR',serif;margin-bottom:16px;color:var(--ink-wash)">⚙️ Cài Đặt Bài Kiểm Tra</h3>
+    <div style="display:grid;gap:12px">
+      <div>
+        <label style="font-size:0.8rem;color:var(--ink-light);display:block;margin-bottom:4px">Loại câu hỏi</label>
+        <select class="input-field" id="quiz-type">
+          <option value="mc">Trắc nghiệm (chọn nghĩa)</option>
+          <option value="reading">Chọn âm đọc Hán Việt</option>
+          <option value="korean">Chọn âm đọc tiếng Hàn</option>
+          <option value="char">Chọn Hán tự từ nghĩa</option>
+          <option value="mixed">Hỗn hợp ngẫu nhiên</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:0.8rem;color:var(--ink-light);display:block;margin-bottom:4px">Số câu</label>
+        <select class="input-field" id="quiz-count">
+          <option value="10">10 câu</option>
+          <option value="20" selected>20 câu</option>
+          <option value="30">30 câu</option>
+          <option value="all">Tất cả</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:0.8rem;color:var(--ink-light);display:block;margin-bottom:4px">Phạm vi</label>
+        <select class="input-field" id="quiz-scope">
+          <option value="all">Tất cả Hán tự</option>
+          <option value="weak">Chữ hay quên</option>
+          <option value="new">Mới học</option>
+        </select>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:18px">
+      <button class="btn btn-primary" onclick="checkUserInfoBeforeQuiz()">Bắt Đầu Thi</button>
+    </div>
+  </div>
+
+  <div id="quiz-area" style="display:none">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <span style="font-size:0.78rem;color:var(--ink-light)" id="quiz-qnum">Câu 1 / 20</span>
+        <span class="level-badge" id="quiz-score-live">0 điểm</span>
+        <span style="font-size:0.78rem;color:var(--ink-light)" id="quiz-timer">⏱ 00:00</span>
+      </div>
+      <div style="height:6px;background:var(--paper-dark);border-radius:6px;margin-bottom:20px">
+        <div id="quiz-bar" style="height:100%;width:0%;background:linear-gradient(to right,var(--jade),var(--gold));border-radius:6px;transition:width 0.4s"></div>
+      </div>
+
+      <div class="quiz-question">
+        <span class="quiz-hanzi" id="quiz-char">字</span>
+        <div class="quiz-prompt" id="quiz-prompt">Chọn nghĩa đúng của Hán tự trên</div>
+      </div>
+
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+
+      <div style="text-align:center;margin-top:16px">
+        <button class="btn btn-primary" id="quiz-next-btn" onclick="nextQuestion()" style="display:none">Câu Tiếp →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="quiz-result" style="display:none">
+    <div class="card" style="text-align:center">
+      <div style="font-family:'Ma Shan Zheng',cursive;font-size:4rem;color:var(--gold)">結果</div>
+      <div id="result-grade" style="font-size:3rem;font-weight:900;font-family:'Noto Serif KR',serif;margin:10px 0"></div>
+      <div id="result-text" style="color:var(--ink-light);font-size:0.9rem"></div>
+      <div class="divider">— 〇 —</div>
+      <div id="result-details" style="text-align:left;margin-bottom:16px"></div>
+      <div class="sheets-status" id="sheets-status"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+        <button class="btn btn-primary" onclick="checkUserInfoBeforeQuiz()">Thi Lại</button>
+        <button class="btn btn-secondary" onclick="showScreen('quiz')">Đổi Cài Đặt</button>
+        <button class="btn btn-secondary" onclick="showScreen('home')">Về Trang Chủ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="screen-writing" class="screen">
+  <div class="section-title">
+    <h2><span class="hanzi-deco">☯</span> Luyện Viết <span class="hanzi-deco">☯</span></h2>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+      <div style="flex:1;min-width:120px">
+        <label style="font-size:0.78rem;color:var(--ink-light);display:block;margin-bottom:4px">Chọn Hán tự</label>
+        <select class="input-field" id="writing-char-select" onchange="setWritingChar()">
+        </select>
+      </div>
+      <div>
+        <label style="font-size:0.78rem;color:var(--ink-light);display:block;margin-bottom:4px">Kích cỡ bút</label>
+        <input type="range" id="brush-size" min="4" max="28" value="12" oninput="updateBrush()" style="width:100px;accent-color:var(--ink-wash)">
+      </div>
+      <div>
+        <label style="font-size:0.78rem;color:var(--ink-light);display:block;margin-bottom:4px">Màu mực</label>
+        <select class="input-field" id="brush-color" onchange="updateBrush()" style="width:110px">
+          <option value="#1a1008">Đen</option>
+          <option value="#c0392b">Đỏ son</option>
+          <option value="#2e6b4f">Ngọc bích</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="writing-area">
+      <div style="text-align:center;margin-bottom:8px">
+        <span id="writing-target-display" style="font-family:'Ma Shan Zheng',cursive;font-size:1.2rem;color:var(--ink-light)">Đang luyện: </span>
+        <span id="writing-char-show" style="font-family:'Ma Shan Zheng',cursive;font-size:2rem;color:var(--vermillion)"></span>
+        <span id="writing-info" style="font-size:0.8rem;color:var(--ink-light);margin-left:12px"></span>
+      </div>
+
+      <div class="writing-canvas-wrap" style="position:relative">
+        <canvas id="writing-canvas" width="300" height="300"></canvas>
+        <div class="grid-overlay"></div>
+        <div class="writing-prompt-char" id="writing-guide"></div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px">
+        <button class="btn btn-secondary" onclick="clearCanvas()">🗑 Xóa</button>
+        <button class="btn btn-secondary" onclick="toggleGuide()">👁 Ẩn/Hiện Mẫu</button>
+        <button class="btn btn-good" onclick="markWritingDone()">✓ Đã Viết Được</button>
+        <button class="btn btn-primary" onclick="nextWritingChar()">Chữ Tiếp →</button>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;padding:12px;background:rgba(0,0,0,0.04);border-radius:4px">
+      <h4 style="font-size:0.78rem;color:var(--ink-light);letter-spacing:0.15em;margin-bottom:8px">THÔNG TIN CHỮ</h4>
+      <div id="writing-char-info" style="font-size:0.85rem;line-height:2;color:var(--ink-wash)"></div>
+    </div>
+  </div>
+</div>
+
+<div id="screen-progress" class="screen">
+  <div class="section-title">
+    <h2><span class="hanzi-deco">☯</span> Tiến Trình Học Tập <span class="hanzi-deco">☯</span></h2>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+    <div class="card">
+      <h4 style="font-family:'Noto Serif KR',serif;margin-bottom:12px;color:var(--ink-wash)">📊 Tỷ Lệ Thành Thạo</h4>
+      <div id="mastery-bars"></div>
+    </div>
+    <div class="card">
+      <h4 style="font-family:'Noto Serif KR',serif;margin-bottom:12px;color:var(--ink-wash)">📅 Lịch Sử Ôn Tập</h4>
+      <div id="history-list" style="max-height:200px;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h4 style="font-family:'Noto Serif KR',serif;color:var(--ink-wash)">📋 Nhật Ký Kết Quả</h4>
+    </div>
+    <div id="score-log-wrap">
+      <table class="log-table" id="score-log">
+        <thead><tr><th>Ngày</th><th>Loại</th><th>Số câu</th><th>Đúng</th><th>Điểm</th><th>Xếp loại</th></tr></thead>
+        <tbody id="score-log-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h4 style="font-family:'Noto Serif KR',serif;margin-bottom:12px;color:var(--ink-wash)">⚙️ Cài Đặt & Dữ Liệu</h4>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-secondary" onclick="exportData()">📤 Xuất Dữ Liệu</button>
+      <button class="btn btn-secondary" onclick="importData()">📥 Nhập Dữ Liệu</button>
+      <button class="btn btn-again" onclick="resetProgress()">🔄 Reset Tiến Trình</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <span class="modal-hanzi" id="modal-hanzi">字</span>
+    <div class="modal-info">
+      <table><tbody id="modal-table"></tbody></table>
+      <div class="examples" id="modal-examples"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px;justify-content:center">
+      <button class="btn btn-primary" onclick="addToFlashcard()">+ Thêm vào Flashcard</button>
+      <button class="btn btn-secondary" onclick="closeModal()">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="intro-modal">
+  <div class="modal" style="text-align: center; max-width: 480px;">
+    <div class="header-seal" style="margin-bottom: 15px;">導</div>
+    <h3 style="font-family:'Noto Serif KR',serif;margin-bottom:14px;color:var(--ink-wash); font-weight: 900;">안내 · Giới thiệu</h3>
+    <div style="text-align: left; font-size: 0.88rem; line-height: 1.6; color: var(--ink-wash); background: rgba(0,0,0,0.03); padding: 16px; border-radius: 4px; font-family: 'Noto Sans KR', sans-serif;">
+      <p style="font-weight: 500; margin-bottom: 10px; color: var(--jade);">이 웹사이트는 원래 대한검정회의 한자급수자격검정 Network를 준비하기 위한 Nhựt Linh의 자학 목적(自學目的)으로 제작되었습니다.</p>
+      <p style="color: var(--ink-light);">이용 중 오류가 발생하거나 건의사항이 있으신 경우, 아래의 이메일로 연락해 주시기 바랍니다.</p>
+      <p style="margin-top: 10px; font-weight: 600; text-align: center; color: var(--vermillion);">📧 nhutlinhnguyenle@gmail.com</p>
+    </div>
+    <div style="margin-top: 20px;">
+      <button class="btn btn-primary" onclick="closeIntroModal()">확인 · Bắt Đầu Học</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="user-info-modal">
+  <div class="modal" style="max-width: 400px;">
+    <h3 style="font-family:'Noto Serif KR',serif;margin-bottom:16px;color:var(--ink-wash); text-align: center;">📋 정보 입력 · Nhập Thông Tin</h3>
+    <p style="font-size: 0.78rem; color: var(--ink-light); text-align: center; margin-bottom: 16px;">Vui lòng hoàn thành thông tin để tiếp tục bài kiểm tra kết quả.</p>
+    
+    <div class="form-group">
+      <label>성명 · Họ và Tên <span style="color: var(--vermillion)">*</span></label>
+      <input type="text" id="user-name" class="input-field" placeholder="Nhập tên của bạn...">
+    </div>
+    <div class="form-group">
+      <label>출생연도 · Năm Sinh <span style="color: var(--vermillion)">*</span></label>
+      <input type="number" id="user-birth" class="input-field" placeholder="Ví dụ: 2001" min="1950" max="2026">
+    </div>
+    <div class="form-group">
+      <label>이메일 · Email <span style="color: var(--vermillion)">*</span></label>
+      <input type="email" id="user-email" class="input-field" placeholder="example@gmail.com">
+    </div>
+    <div class="form-group">
+      <label>전화번호 · Số Điện Thoại (Tùy chọn)</label>
+      <input type="tel" id="user-phone" class="input-field" placeholder="Nhập số điện thoại...">
+    </div>
+    
+    <div style="display:flex; gap:10px; justify-content:center; margin-top:20px;">
+      <button class="btn btn-secondary" onclick="closeUserInfoModal()">Hủy bỏ</button>
+      <button class="btn btn-primary" onclick="submitUserInfo()">Xác Nhận</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== CONFIGURATION (COMMERCIAL) ====================
+// CHÈN URL WEB APP APPS SCRIPT CỦA BẠN VÀO ĐÂY ĐỂ CHẠY HỆ THỐNG
+const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxC6jKQHssOXTZ05JqiQbxwM2fKS9Y6vHJREeQrnNqgC3H9O7fArjPRw5BcE8zpfPeK5Q/exec';
+
+// ==================== DATA ====================
+const HANJA_DATA = [
+  // 8급
+  {char:'歌',hv:'Ca',kr:'가',meaning:'Bài hát, ca hát',grade:8,examples:['歌手(가수): ca sĩ','歌謠(가요): bài hát'],strokes:14},
+  {char:'家',hv:'Gia',kr:'가',meaning:'Nhà, gia đình',grade:8,examples:['家族(가족): gia tộc','家庭(가정): gia đình'],strokes:10},
+  {char:'各',hv:'Các',kr:'각',meaning:'Mỗi, từng',grade:8,examples:['各自(각자): mỗi người','各各(각각): từng cái'],strokes:6},
+  {char:'間',hv:'Gian',kr:'간',meaning:'Khoảng, giữa',grade:8,examples:['時間(시간): thời gian','空間(공간): không gian'],strokes:12},
+  {char:'强',hv:'Cường',kr:'강',meaning:'Mạnh, cứng',grade:7,examples:['强力(강력): mạnh mẽ','强度(강도): cường độ'],strokes:12},
+  {char:'開',hv:'Khai',kr:'개',meaning:'Mở ra',grade:8,examples:['開放(개방): mở ra','公開(공개): công khai'],strokes:12},
+  {char:'去',hv:'Khứ',kr:'거',meaning:'Đi, rời đi',grade:8,examples:['去年(거년): năm ngoái','過去(과거): quá khứ'],strokes:5},
+  {char:'見',hv:'Kiến',kr:'견',meaning:'Thấy, gặp',grade:8,examples:['見解(견해): quan điểm','意見(의견): ý kiến'],strokes:7},
+  {char:'京',hv:'Kinh',kr:'경',meaning:'Kinh đô',grade:8,examples:['京城(경성): kinh thành','上京(상경): lên kinh đô'],strokes:8},
+  {char:'計',hv:'Kế',kr:'계',meaning:'Tính toán, kế hoạch',grade:7,examples:['計劃(계획): kế hoạch','合計(합계): tổng cộng'],strokes:9},
+  {char:'高',hv:'Cao',kr:'고',meaning:'Cao',grade:8,examples:['高山(고산): núi cao','高等(고등): cao đẳng'],strokes:10},
+  {char:'功',hv:'Công',kr:'공',meaning:'Công lao, kết quả',grade:7,examples:['成功(성공): thành công','功夫(공부): học tập'],strokes:5},
+  {char:'空',hv:'Không',kr:'공',meaning:'Trống, bầu trời',grade:8,examples:['空間(공간): không gian','空氣(공기): không khí'],strokes:8},
+  {char:'共',hv:'Cộng',kr:'공',meaning:'Cùng nhau',grade:7,examples:['共同(공동): cùng nhau','共和(공화): cộng hòa'],strokes:6},
+  {char:'科',hv:'Khoa',kr:'과',meaning:'Khoa, môn',grade:7,examples:['科學(과학): khoa học','科目(과목): môn học'],strokes:9},
+  {char:'光',hv:'Quang',kr:'광',meaning:'Ánh sáng',grade:8,examples:['光明(광명): ánh sáng','光線(광선): tia sáng'],strokes:6},
+  {char:'敎',hv:'Giáo',kr:'교',meaning:'Dạy, giáo dục',grade:8,examples:['敎育(교육): giáo dục','敎師(교사): giáo viên'],strokes:11},
+  {char:'交',hv:'Giao',kr:'교',meaning:'Giao lưu, trao đổi',grade:7,examples:['交流(교류): giao lưu','外交(외교): ngoại giao'],strokes:6},
+  {char:'校',hv:'Hiệu',kr:'교',meaning:'Trường học',grade:8,examples:['學校(학교): trường học','校長(교장): hiệu trưởng'],strokes:10},
+  {char:'區',hv:'Khu',kr:'구',meaning:'Khu vực, quận',grade:7,examples:['地區(지구): khu vực','區分(구분): phân chia'],strokes:11},
+  {char:'國',hv:'Quốc',kr:'국',meaning:'Quốc gia, nước',grade:8,examples:['國家(국가): quốc gia','韓國(한국): Hàn Quốc'],strokes:11},
+  {char:'軍',hv:'Quân',kr:'군',meaning:'Quân đội',grade:7,examples:['軍人(군인): quân nhân','軍事(군사): quân sự'],strokes:9},
+  {char:'近',hv:'Cận',kr:'근',meaning:'Gần',grade:7,examples:['近代(근대): cận đại','最近(최근): gần đây'],strokes:8},
+  {char:'急',hv:'Cấp',kr:'급',meaning:'Gấp, khẩn cấp',grade:7,examples:['急行(급행): đi gấp','緊急(긴급): khẩn cấp'],strokes:9},
+  {char:'旗',hv:'Kỳ',kr:'기',meaning:'Lá cờ',grade:8,examples:['旗手(기수): người cầm cờ','國旗(국기): quốc kỳ'],strokes:14},
+  {char:'記',hv:'Ký',kr:'기',meaning:'Ghi nhớ, nhật ký',grade:7,examples:['記憶(기억): ký ức','日記(일기): nhật ký'],strokes:10},
+  {char:'氣',hv:'Khí',kr:'기',meaning:'Khí, không khí',grade:8,examples:['天氣(천기): thời tiết','空氣(공기): không khí'],strokes:10},
+  // 7급
+  {char:'農',hv:'Nông',kr:'농',meaning:'Nông nghiệp',grade:7,examples:['農業(농업): nông nghiệp','農村(농촌): nông thôn'],strokes:13},
+  // 多~登
+  {char:'多',hv:'Đa',kr:'다',meaning:'Nhiều',grade:8,examples:['多數(다수): đa số','多樣(다양): đa dạng'],strokes:6},
+  {char:'短',hv:'Đoản',kr:'단',meaning:'Ngắn',grade:7,examples:['短期(단기): ngắn hạn','長短(장단): dài ngắn'],strokes:12},
+  {char:'答',hv:'Đáp',kr:'답',meaning:'Trả lời, đáp',grade:7,examples:['回答(회답): trả lời','答案(답안): đáp án'],strokes:12},
+  {char:'當',hv:'Đương',kr:'당',meaning:'Đúng, xứng đáng',grade:7,examples:['當然(당연): đương nhiên','適當(적당): thích đáng'],strokes:13},
+  {char:'對',hv:'Đối',kr:'대',meaning:'Đối mặt, đúng',grade:7,examples:['對話(대화): đối thoại','對面(대면): đối mặt'],strokes:14},
+  {char:'代',hv:'Đại',kr:'대',meaning:'Thay thế, thời đại',grade:7,examples:['時代(시대): thời đại','代表(대표): đại diện'],strokes:5},
+  {char:'道',hv:'Đạo',kr:'도',meaning:'Con đường, đạo lý',grade:8,examples:['道路(도로): đường phố','道德(도덕): đạo đức'],strokes:13},
+  {char:'刀',hv:'Đao',kr:'도',meaning:'Con dao',grade:8,examples:['短刀(단도): dao ngắn','刀身(도신): lưỡi dao'],strokes:2},
+  {char:'讀',hv:'Đọc',kr:'독',meaning:'Đọc',grade:8,examples:['讀書(독서): đọc sách','讀者(독자): người đọc'],strokes:22},
+  {char:'冬',hv:'Đông',kr:'동',meaning:'Mùa đông',grade:8,examples:['冬季(동계): mùa đông','冬眠(동면): ngủ đông'],strokes:5},
+  {char:'洞',hv:'Động',kr:'동',meaning:'Làng, thôn, hang',grade:8,examples:['洞里(동리): thôn xóm','洞窟(동굴): hang động'],strokes:9},
+  {char:'頭',hv:'Đầu',kr:'두',meaning:'Đầu, đỉnh',grade:7,examples:['頭腦(두뇌): đầu óc','街頭(가두): đường phố'],strokes:16},
+  {char:'等',hv:'Đẳng',kr:'등',meaning:'Đẳng cấp, bằng nhau',grade:7,examples:['等級(등급): đẳng cấp','平等(평등): bình đẳng'],strokes:12},
+  {char:'登',hv:'Đăng',kr:'등',meaning:'Leo, đăng',grade:7,examples:['登山(등산): leo núi','登校(등교): đến trường'],strokes:12},
+  // 樂~米民
+  {char:'樂',hv:'Nhạc/Lạc',kr:'악/락',meaning:'Âm nhạc, vui vẻ',grade:7,examples:['音樂(음악): âm nhạc','快樂(쾌락): vui vẻ'],strokes:15},
+  {char:'來',hv:'Lai',kr:'래',meaning:'Đến, lai',grade:8,examples:['來年(내년): năm tới','未來(미래): tương lai'],strokes:8},
+  {char:'老',hv:'Lão',kr:'노',meaning:'Già, lão',grade:7,examples:['老人(노인): người già','老年(노년): tuổi già'],strokes:6},
+  {char:'理',hv:'Lý',kr:'리',meaning:'Lý lẽ, lý luận',grade:7,examples:['理由(이유): lý do','道理(도리): đạo lý'],strokes:11},
+  {char:'里',hv:'Lý',kr:'리',meaning:'Làng quê, dặm',grade:8,examples:['里長(이장): trưởng thôn','千里(천리): nghìn dặm'],strokes:7},
+  {char:'利',hv:'Lợi',kr:'리',meaning:'Lợi ích',grade:7,examples:['利益(이익): lợi ích','有利(유리): có lợi'],strokes:7},
+  {char:'萬',hv:'Vạn',kr:'만',meaning:'Mười nghìn, vạn',grade:8,examples:['萬歲(만세): vạn tuế','萬物(만물): vạn vật'],strokes:13},
+  {char:'每',hv:'Mỗi',kr:'매',meaning:'Mỗi, từng',grade:8,examples:['每日(매일): mỗi ngày','每週(매주): mỗi tuần'],strokes:7},
+  {char:'面',hv:'Diện',kr:'면',meaning:'Mặt, bề mặt',grade:7,examples:['面接(면접): phỏng vấn','表面(표면): bề mặt'],strokes:9},
+  {char:'命',hv:'Mệnh',kr:'명',meaning:'Mệnh, tính mạng',grade:7,examples:['生命(생명): sinh mệnh','命令(명령): mệnh lệnh'],strokes:8},
+  {char:'明',hv:'Minh',kr:'명',meaning:'Sáng, rõ ràng',grade:8,examples:['明白(명백): rõ ràng','明亮(명량): sáng sủa'],strokes:8},
+  {char:'毛',hv:'Mao',kr:'모',meaning:'Lông, tóc',grade:8,examples:['毛髮(모발): tóc','羊毛(양모): lông cừu'],strokes:4},
+  {char:'無',hv:'Vô',kr:'무',meaning:'Không có',grade:7,examples:['無限(무한): vô hạn','無事(무사): vô sự'],strokes:12},
+  {char:'聞',hv:'Văn',kr:'문',meaning:'Nghe, tin tức',grade:7,examples:['新聞(신문): báo','聞知(문지): nghe biết'],strokes:14},
+  {char:'問',hv:'Vấn',kr:'문',meaning:'Hỏi',grade:8,examples:['問題(문제): vấn đề','質問(질문): câu hỏi'],strokes:11},
+  {char:'物',hv:'Vật',kr:'물',meaning:'Vật, đồ vật',grade:8,examples:['物質(물질): vật chất','動物(동물): động vật'],strokes:8},
+  {char:'米',hv:'Mễ',kr:'미',meaning:'Gạo, mét',grade:8,examples:['白米(백미): gạo trắng','米穀(미곡): gạo'],strokes:6},
+  {char:'民',hv:'Dân',kr:'민',meaning:'Nhân dân',grade:8,examples:['國民(국민): quốc dân','民主(민주): dân chủ'],strokes:5},
+  // 班~部分
+  {char:'班',hv:'Ban',kr:'반',meaning:'Lớp, nhóm',grade:8,examples:['班長(반장): lớp trưởng','班別(반별): theo lớp'],strokes:10},
+  {char:'半',hv:'Bán',kr:'반',meaning:'Một nửa',grade:8,examples:['半島(반도): bán đảo','半分(반분): nửa phần'],strokes:5},
+  {char:'放',hv:'Phóng',kr:'방',meaning:'Thả, buông',grade:7,examples:['放學(방학): nghỉ học','解放(해방): giải phóng'],strokes:8},
+  {char:'番',hv:'Phiên',kr:'번',meaning:'Lần, phiên',grade:7,examples:['番號(번호): số thứ tự','每番(매번): mỗi lần'],strokes:12},
+  {char:'別',hv:'Biệt',kr:'별',meaning:'Khác, phân biệt',grade:7,examples:['別途(별도): riêng biệt','特別(특별): đặc biệt'],strokes:7},
+  {char:'步',hv:'Bộ',kr:'보',meaning:'Bước, đi bộ',grade:7,examples:['步行(보행): đi bộ','進步(진보): tiến bộ'],strokes:7},
+  {char:'部',hv:'Bộ',kr:'부',meaning:'Bộ, phần',grade:7,examples:['部分(부분): bộ phận','全部(전부): toàn bộ'],strokes:11},
+  {char:'分',hv:'Phân',kr:'분',meaning:'Phân, phút',grade:8,examples:['分鐘(분종): phút','區分(구분): phân chia'],strokes:4},
+  // 社~示市植神身信新室
+  {char:'社',hv:'Xã',kr:'사',meaning:'Công ty, xã hội',grade:7,examples:['社會(사회): xã hội','會社(회사): công ty'],strokes:8},
+  {char:'事',hv:'Sự',kr:'사',meaning:'Việc, sự việc',grade:8,examples:['事件(사건): sự kiện','事業(사업): sự nghiệp'],strokes:8},
+  {char:'死',hv:'Tử',kr:'사',meaning:'Chết',grade:7,examples:['死亡(사망): tử vong','必死(필사): quyết tử'],strokes:6},
+  {char:'色',hv:'Sắc',kr:'색',meaning:'Màu sắc',grade:8,examples:['色彩(색채): màu sắc','顏色(안색): nhan sắc'],strokes:6},
+  {char:'書',hv:'Thư',kr:'서',meaning:'Sách, viết',grade:8,examples:['圖書(도서): sách','書類(서류): tài liệu'],strokes:10},
+  {char:'線',hv:'Tuyến',kr:'선',meaning:'Đường, tuyến',grade:7,examples:['直線(직선): đường thẳng','路線(노선): tuyến đường'],strokes:15},
+  {char:'性',hv:'Tính',kr:'성',meaning:'Tính chất',grade:7,examples:['性格(성격): tính cách','可能性(가능성): khả năng'],strokes:8},
+  {char:'成',hv:'Thành',kr:'성',meaning:'Thành công, hoàn thành',grade:7,examples:['成功(성공): thành công','完成(완성): hoàn thành'],strokes:7},
+  {char:'所',hv:'Sở',kr:'소',meaning:'Nơi, chỗ',grade:7,examples:['場所(장소): địa điểm','事務所(사무소): văn phòng'],strokes:8},
+  {char:'首',hv:'Thủ',kr:'수',meaning:'Đầu, cổ',grade:7,examples:['首都(수도): thủ đô','首長(수장): người đứng đầu'],strokes:9},
+  {char:'詩',hv:'Thi',kr:'시',meaning:'Thơ ca',grade:7,examples:['詩人(시인): nhà thơ','詩集(시집): tập thơ'],strokes:13},
+  {char:'時',hv:'Thời',kr:'시',meaning:'Thời gian, giờ',grade:8,examples:['時間(시간): thời gian','同時(동시): đồng thời'],strokes:10},
+  {char:'示',hv:'Thị',kr:'시',meaning:'Chỉ, chỉ thị',grade:7,examples:['指示(지시): chỉ thị','指示(지시): chỉ thị'],strokes:5},
+  {char:'市',hv:'Thị',kr:'시',meaning:'Thành phố, chợ',grade:8,examples:['市場(시장): thị trường','都市(도시): đô thị'],strokes:5},
+  {char:'植',hv:'Thực',kr:'식',meaning:'Thực vật, trồng',grade:7,examples:['植物(식물): thực vật','植樹(식수): trồng cây'],strokes:12},
+  {char:'神',hv:'Thần',kr:'신',meaning:'Thần thánh, tinh thần',grade:7,examples:['精神(정신): tinh thần','神화(신화): thần thoại'],strokes:10},
+  {char:'身',hv:'Thân',kr:'신',meaning:'Thân thể',grade:8,examples:['身體(신체): thân thể','自身(자신): bản thân'],strokes:7},
+  {char:'信',hv:'Tín',kr:'신',meaning:'Tin tưởng, thư',grade:7,examples:['信賴(신뢰): tin cậy','通信(통신): thông tin'],strokes:9},
+  {char:'新',hv:'Tân',kr:'신',meaning:'Mới',grade:8,examples:['新聞(신문): báo mới','新年(신년): năm mới'],strokes:13},
+  {char:'室',hv:'Thất',kr:'실',meaning:'Phòng',grade:8,examples:['敎室(교실): phòng học','寢室(침실): phòng ngủ'],strokes:9},
+  // 安~邑意
+  {char:'安',hv:'An',kr:'안',meaning:'Bình an, yên tĩnh',grade:8,examples:['安全(안전): an toàn','平安(평안): bình an'],strokes:6},
+  {char:'夜',hv:'Dạ',kr:'야',meaning:'Đêm',grade:8,examples:['夜間(야간): ban đêm','今夜(금야): đêm nay'],strokes:8},
+  {char:'弱',hv:'Nhược',kr:'약',meaning:'Yếu',grade:7,examples:['弱點(약점): điểm yếu','軟弱(연약): mềm yếu'],strokes:10},
+  {char:'語',hv:'Ngữ',kr:'어',meaning:'Ngôn ngữ, lời nói',grade:8,examples:['言語(언어): ngôn ngữ','韓國語(한국어): tiếng Hàn'],strokes:14},
+  {char:'言',hv:'Ngôn',kr:'언',meaning:'Lời nói',grade:8,examples:['言語(언어): ngôn ngữ','發言(발언): phát biểu'],strokes:7},
+  {char:'永',hv:'Vĩnh',kr:'영',meaning:'Mãi mãi, vĩnh viễn',grade:7,examples:['永遠(영원): vĩnh viễn','永久(영구): lâu dài'],strokes:5},
+  {char:'英',hv:'Anh',kr:'영',meaning:'Anh hùng, nước Anh',grade:8,examples:['英語(영어): tiếng Anh','英雄(영웅): anh hùng'],strokes:9},
+  {char:'午',hv:'Ngọ',kr:'오',meaning:'Buổi trưa, giờ Ngọ',grade:8,examples:['午前(오전): buổi sáng','午後(오후): buổi chiều'],strokes:4},
+  {char:'用',hv:'Dụng',kr:'용',meaning:'Dùng, sử dụng',grade:8,examples:['使用(사용): sử dụng','用途(용do): công dụng'],strokes:5},
+  {char:'友',hv:'Hữu',kr:'우',meaning:'Bạn bè',grade:8,examples:['友情(우정): tình bạn','朋友(붕우): bạn bè'],strokes:4},
+  {char:'原',hv:'Nguyên',kr:'원',meaning:'Nguyên, ban đầu',grade:7,examples:['原來(원래): vốn là','原因(원인): nguyên nhân'],strokes:10},
+  {char:'遠',hv:'Viễn',kr:'원',meaning:'Xa',grade:7,examples:['遠距離(원거리): khoảng cách xa','遠足(원족): đi dã ngoại'],strokes:14},
+  {char:'元',hv:'Nguyên',kr:'원',meaning:'Đầu, đơn vị tiền tệ',grade:8,examples:['元旦(원단): tết','元首(원수): nguyên thủ'],strokes:4},
+  {char:'有',hv:'Hữu',kr:'유',meaning:'Có',grade:8,examples:['有名(유명): nổi tiếng','所有(소유): sở hữu'],strokes:6},
+  {char:'肉',hv:'Nhục',kr:'육',meaning:'Thịt',grade:7,examples:['肉體(육체): thể xác','牛肉(우육): thịt bò'],strokes:6},
+  {char:'育',hv:'Dục',kr:'육',meaning:'Nuôi dưỡng, giáo dục',grade:7,examples:['敎育(교육): giáo dục','育兒(육아): nuôi con'],strokes:8},
+  {char:'銀',hv:'Ngân',kr:'은',meaning:'Bạc',grade:8,examples:['銀行(은행): ngân hàng','銀色(은색): màu bạc'],strokes:14},
+  {char:'音',hv:'Âm',kr:'음',meaning:'Âm thanh',grade:8,examples:['音樂(음악): âm nhạc','音聲(음성): giọng nói'],strokes:9},
+  {char:'邑',hv:'Ấp',kr:'읍',meaning:'Ấp, thị trấn',grade:8,examples:['邑長(읍장): trưởng thị trấn','邑內(읍내): trong thị trấn'],strokes:7},
+  {char:'意',hv:'Ý',kr:'의',meaning:'Ý nghĩa, ý chí',grade:7,examples:['意味(의미): ý nghĩa','注意(주의): chú ý'],strokes:13},
+  // 作~直
+  {char:'作',hv:'Tác',kr:'작',meaning:'Làm, tác phẩm',grade:8,examples:['作品(작품): tác phẩm','製作(제작): chế tác'],strokes:7},
+  {char:'長',hv:'Trưởng/Trường',kr:'장/장',meaning:'Dài, trưởng',grade:8,examples:['長短(장단): dài ngắn','班長(반장): lớp trưởng'],strokes:8},
+  {char:'場',hv:'Trường',kr:'장',meaning:'Sân, địa điểm',grade:7,examples:['場所(장소): địa điểm','市場(시장): chợ'],strokes:12},
+  {char:'才',hv:'Tài',kr:'재',meaning:'Tài năng',grade:7,examples:['才能(재능): tài năng','天才(천재): thiên tài'],strokes:3},
+  {char:'田',hv:'Điền',kr:'전',meaning:'Ruộng',grade:8,examples:['田地(전지): ruộng đất','田園(전원): đồng quê'],strokes:5},
+  {char:'電',hv:'Điện',kr:'전',meaning:'Điện',grade:8,examples:['電話(전화): điện thoại','電氣(전기): điện'],strokes:13},
+  {char:'前',hv:'Tiền',kr:'전',meaning:'Trước',grade:8,examples:['前進(전진): tiến lên','以前(이전): trước đây'],strokes:9},
+  {char:'全',hv:'Toàn',kr:'전',meaning:'Toàn bộ, đầy đủ',grade:8,examples:['全部(전부): toàn bộ','安全(안전): an toàn'],strokes:6},
+  {char:'朝',hv:'Triều',kr:'조',meaning:'Buổi sáng, triều đại',grade:7,examples:['朝食(조식): bữa sáng','朝鮮(조선): Triều Tiên'],strokes:12},
+  {char:'祖',hv:'Tổ',kr:'조',meaning:'Tổ tiên',grade:7,examples:['祖父(조부): ông nội','先祖(선조): tổ tiên'],strokes:10},
+  {char:'晝',hv:'Trú',kr:'주',meaning:'Ban ngày',grade:7,examples:['晝夜(주야): ngày đêm','白晝(백주): ban ngày'],strokes:11},
+  {char:'住',hv:'Trú',kr:'주',meaning:'Ở, cư trú',grade:8,examples:['住所(주소): địa chỉ','住民(주민): cư dân'],strokes:7},
+  {char:'竹',hv:'Trúc',kr:'죽',meaning:'Tre, trúc',grade:8,examples:['竹林(죽림): rừng tre','竹馬(죽마): ngựa tre'],strokes:6},
+  {char:'重',hv:'Trọng',kr:'중',meaning:'Nặng, quan trọng',grade:7,examples:['重要(중요): quan trọng','體重(체중): cân nặng'],strokes:9},
+  {char:'直',hv:'Trực',kr:'직',meaning:'Thẳng, trực tiếp',grade:7,examples:['直線(직선): đường thẳng','正直(정직): trung thực'],strokes:8},
+  // 草~親
+  {char:'草',hv:'Thảo',kr:'초',meaning:'Cỏ',grade:8,examples:['草原(초원): thảo nguyên','草食(초식): ăn cỏ'],strokes:10},
+  {char:'村',hv:'Thôn',kr:'촌',meaning:'Làng, thôn',grade:8,examples:['農村(농촌): nông thôn','山村(산촌): làng núi'],strokes:7},
+  {char:'秋',hv:'Thu',kr:'추',meaning:'Mùa thu',grade:8,examples:['秋分(추분): phân thu','秋夕(추석): Tết trung thu'],strokes:9},
+  {char:'春',hv:'Xuân',kr:'춘',meaning:'Mùa xuân',grade:8,examples:['春分(춘분): xuân phân','靑春(청춘): tuổi trẻ'],strokes:9},
+  {char:'親',hv:'Thân',kr:'친',meaning:'Thân thiết, cha mẹ',grade:7,examples:['親友(친우): bạn thân','親切(친절): thân thiện'],strokes:16},
+  // 太通
+  {char:'太',hv:'Thái',kr:'태',meaning:'Rất, thái',grade:7,examples:['太陽(태양): mặt trời','太平(태평): thái bình'],strokes:4},
+  {char:'通',hv:'Thông',kr:'통',meaning:'Thông, qua',grade:7,examples:['通信(통신): thông tin','交通(교통): giao thông'],strokes:11},
+  // 貝便平
+  {char:'貝',hv:'Bối',kr:'패',meaning:'Vỏ sò, tiền cổ',grade:8,examples:['貝殼(패각): vỏ sò','寶貝(보패): báu vật'],strokes:7},
+  {char:'便',hv:'Tiện',kr:'편',meaning:'Thuận tiện',grade:7,examples:['便利(편리): tiện lợi','方便(방편): phương tiện'],strokes:9},
+  {char:'平',hv:'Bình',kr:'평',meaning:'Bằng phẳng, bình thường',grade:8,examples:['平和(평화): hòa bình','平等(평등): bình đẳng'],strokes:5},
+  // 夏~孝後
+  {char:'夏',hv:'Hạ',kr:'하',meaning:'Mùa hè',grade:8,examples:['夏季(하계): mùa hè','夏至(하지): hạ chí'],strokes:10},
+  {char:'學',hv:'Học',kr:'학',meaning:'Học tập',grade:8,examples:['學生(학생): học sinh','學校(학교): trường học'],strokes:16},
+  {char:'韓',hv:'Hàn',kr:'한',meaning:'Hàn Quốc',grade:8,examples:['韓國(한국): Hàn Quốc','韓語(한어): tiếng Hàn'],strokes:17},
+  {char:'漢',hv:'Hán',kr:'한',meaning:'Hán, người Hán',grade:8,examples:['漢字(한자): Hán tự','漢文(한문): Hán văn'],strokes:14},
+  {char:'合',hv:'Hợp',kr:'합',meaning:'Hợp, kết hợp',grade:7,examples:['合計(합계): tổng cộng','組合(조합): tổ hợp'],strokes:6},
+  {char:'海',hv:'Hải',kr:'해',meaning:'Biển',grade:8,examples:['海洋(해양): đại dương','海岸(해안): bờ biển'],strokes:10},
+  {char:'行',hv:'Hành',kr:'행',meaning:'Đi, hành động',grade:8,examples:['旅行(여행): du lịch','行動(행동): hành động'],strokes:6},
+  {char:'血',hv:'Huyết',kr:'혈',meaning:'Máu',grade:7,examples:['血液(혈액): máu','血統(혈통): huyết thống'],strokes:6},
+  {char:'形',hv:'Hình',kr:'형',meaning:'Hình dạng',grade:7,examples:['形態(형태): hình thái','地形(지형): địa hình'],strokes:7},
+  {char:'花',hv:'Hoa',kr:'화',meaning:'Hoa',grade:8,examples:['花草(화초): hoa cỏ','花園(화원): vườn hoa'],strokes:8},
+  {char:'話',hv:'Thoại',kr:'화',meaning:'Nói chuyện, câu chuyện',grade:8,examples:['電話(전화): điện thoại','對話(대화): đối thoại'],strokes:13},
+  {char:'和',hv:'Hòa',kr:'화',meaning:'Hòa bình, hòa hợp',grade:8,examples:['和平(화평): hòa bình','調和(조화): hài hòa'],strokes:8},
+  {char:'活',hv:'Hoạt',kr:'활',meaning:'Sống, hoạt động',grade:8,examples:['活動(활동): hoạt động','生活(생활): cuộc sống'],strokes:9},
+  {char:'黃',hv:'Hoàng',kr:'황',meaning:'Vàng (màu)',grade:8,examples:['黃金(황금): vàng','黃色(황색): màu vàng'],strokes:12},
+  {char:'會',hv:'Hội',kr:'회',meaning:'Hội họp, gặp gỡ',grade:7,examples:['會議(회의): cuộc họp','社會(사회): xã hội'],strokes:13},
+  {char:'孝',hv:'Hiếu',kr:'효',meaning:'Hiếu thảo',grade:7,examples:['孝道(효도): lòng hiếu thảo','孝子(효자): con hiếu thảo'],strokes:7},
+  {char:'後',hv:'Hậu',kr:'후',meaning:'Sau',grade:8,examples:['後日(후일): ngày sau','以後(이후): sau này'],strokes:9},
+];
+
+// ==================== SRS SYSTEM ====================
+const SRS_INTERVALS = [0, 1, 10, 1440, 4320, 14400];
+
+let userData = JSON.parse(localStorage.getItem('hanju_user') || '{}');
+let scoreLog = JSON.parse(localStorage.getItem('hanju_log') || '[]');
+let currentQuizType = 'mc'; 
+
+function initUserData() {
+  HANJA_DATA.forEach(h => {
+    if (!userData[h.char]) {
+      userData[h.char] = { interval: 0, due: Date.now(), reps: 0, ease: 2.5, level: 0 };
+    }
+  });
+  saveUserData();
+}
+
+function saveUserData() {
+  localStorage.setItem('hanju_user', JSON.stringify(userData));
+}
+
+function saveLog() {
+  localStorage.setItem('hanju_log', JSON.stringify(scoreLog));
+}
+
+function getDueCards() {
+  const now = Date.now();
+  return HANJA_DATA.filter(h => userData[h.char] && userData[h.char].due <= now);
+}
+
+function getMasteryLevel(char) {
+  const d = userData[char];
+  if (!d || d.level === 0) return 'new';
+  if (d.level <= 2) return 'learning';
+  if (d.level <= 4) return 'review';
+  return 'mastered';
+}
+
+// ==================== STATS ====================
+function updateStats() {
+  const total = HANJA_DATA.length;
+  const mastered = HANJA_DATA.filter(h => getMasteryLevel(h.char) === 'mastered').length;
+  const due = getDueCards().length;
+  const streak = parseInt(localStorage.getItem('hanju_streak') || '0');
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-mastered').textContent = mastered;
+  document.getElementById('stat-due').textContent = due;
+  document.getElementById('stat-streak').textContent = streak;
+
+  const dueBanner = document.getElementById('due-review-banner');
+  if (due > 0) {
+    if(dueBanner) dueBanner.style.display = 'block';
+    const dueCountEl = document.getElementById('due-count');
+    if(dueCountEl) dueCountEl.textContent = due;
+  } else {
+    if(dueBanner) dueBanner.style.display = 'none';
+  }
+}
+
+// ==================== NAVIGATION ====================
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  btns.forEach(b => { if (b.textContent.toLowerCase().includes(name === 'home' ? 'trang' : name === 'list' ? 'danh' : name === 'flashcard' ? 'flash' : name === 'quiz' ? 'kiểm' : name === 'writing' ? 'viết' : 'tiến')) b.classList.add('active'); });
+
+  if (name === 'list') renderHanjaGrid();
+  if (name === 'flashcard') initFlashcard();
+  if (name === 'progress') renderProgress();
+  if (name === 'writing') initWriting();
+  if (name === 'home') updateStats();
+}
+
+// ==================== LIST ====================
+function renderHanjaGrid(data) {
+  const grid = document.getElementById('hanja-grid');
+  const items = data || HANJA_DATA;
+  grid.innerHTML = items.map(h => {
+    const lvl = getMasteryLevel(h.char);
+    const lvlClass = { new: '', learning: 'lvl1', review: 'lvl3', mastered: 'lvl4' }[lvl];
+    return `<div class="hanja-item" onclick="showDetail('${h.char}')">
+      <div class="mastery-dot ${lvlClass}"></div>
+      <span class="char">${h.char}</span>
+      <div class="reading">${h.hv} · ${h.kr}</div>
+      <div class="meaning">${h.meaning.substring(0,12)}${h.meaning.length>12?'…':''}</div>
+    </div>`;
+  }).join('');
+}
+
+function filterList() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const grade = document.getElementById('filter-grade').value;
+  const mastery = document.getElementById('filter-mastery').value;
+  let filtered = HANJA_DATA;
+  if (q) filtered = filtered.filter(h => h.char.includes(q) || h.hv.toLowerCase().includes(q) || h.kr.includes(q) || h.meaning.toLowerCase().includes(q));
+  if (grade) filtered = filtered.filter(h => h.grade === parseInt(grade));
+  if (mastery) filtered = filtered.filter(h => getMasteryLevel(h.char) === mastery);
+  renderHanjaGrid(filtered);
+}
+
+// ==================== DETAIL MODAL ====================
+let modalChar = null;
+function showDetail(char) {
+  const h = HANJA_DATA.find(x => x.char === char);
+  if (!h) return;
+  modalChar = char;
+  document.getElementById('modal-hanzi').textContent = char;
+  document.getElementById('modal-table').innerHTML = `
+    <tr><td>Hán Việt</td><td><strong>${h.hv}</strong></td></tr>
+    <tr><td>Âm Hàn</td><td><strong>${h.kr}</strong></td></tr>
+    <tr><td>Nghĩa</td><td>${h.meaning}</td></tr>
+    <tr><td>Cấp độ</td><td><span class="level-badge">${h.grade}급</span></td></tr>
+    <tr><td>Số nét</td><td>${h.strokes || '?'} nét</td></tr>
+    <tr><td>Trạng thái</td><td><span class="srs-badge srs-${getMasteryLevel(char)}">${{new:'Mới',learning:'Đang học',review:'Ôn tập',mastered:'Thành thạo'}[getMasteryLevel(char)]}</span></td></tr>
+  `;
+  document.getElementById('modal-examples').innerHTML = `<h4>VÍ DỤ SỬ DỤNG</h4>${h.examples.map(e=>`<p>· ${e}</p>`).join('')}`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+function addToFlashcard() {
+  if (modalChar) {
+    userData[modalChar].due = Date.now();
+    saveUserData();
+    showToast('✓ Đã thêm vào danh sách ôn tập!');
+    closeModal();
+  }
+}
+
+// ==================== INTRO MODAL HANDLERS ====================
+function openIntroModal() {
+  document.getElementById('intro-modal').classList.add('open');
+}
+function closeIntroModal() {
+  document.getElementById('intro-modal').classList.remove('open');
+}
+
+// ==================== USER INFO BEFORE QUIZ INTERCEPTOR ====================
+function checkUserInfoBeforeQuiz(type) {
+  if (type) {
+    currentQuizType = type;
+  }
+  
+  const savedName = localStorage.getItem('quiz_user_name');
+  const savedBirth = localStorage.getItem('quiz_user_birth');
+  const savedEmail = localStorage.getItem('quiz_user_email');
+  
+  if (savedName && savedBirth && savedEmail) {
+    document.getElementById('user-name').value = savedName;
+    document.getElementById('user-birth').value = savedBirth;
+    document.getElementById('user-email').value = savedEmail;
+    document.getElementById('user-phone').value = localStorage.getItem('quiz_user_phone') || '';
+    
+    if (type) {
+      startQuizMode(currentQuizType);
+    } else {
+      startQuiz();
+    }
+  } else {
+    document.getElementById('user-info-modal').classList.add('open');
+  }
+}
+
+function closeUserInfoModal() {
+  document.getElementById('user-info-modal').classList.remove('open');
+}
+
+// Xác nhận thông tin và tiếp tục thi
+function submitUserInfo() {
+  const name = document.getElementById('user-name').value.trim();
+  const birth = document.getElementById('user-birth').value.trim();
+  const email = document.getElementById('user-email').value.trim();
+  const phone = document.getElementById('user-phone').value.trim();
+  
+  if (!name || !birth || !email) {
+    alert('Vui lòng điền đầy đủ các thông tin bắt buộc (*)!');
+    return;
+  }
+  
+  localStorage.setItem('quiz_user_name', name);
+  localStorage.setItem('quiz_user_birth', birth);
+  localStorage.setItem('quiz_user_email', email);
+  localStorage.setItem('quiz_user_phone', phone);
+  
+  closeUserInfoModal();
+  showToast('✓ Đã xác nhận thông tin cá nhân!');
+  
+  const setupView = document.getElementById('quiz-setup');
+  if (setupView && setupView.style.display !== 'none' && !currentQuizType) {
+    startQuiz();
+  } else {
+    startQuizMode(currentQuizType);
+  }
+}
+
+// ==================== FLASHCARD ====================
+let fcQueue = [], fcIndex = 0, fcFlipped = false;
+
+function initFlashcard() {
+  const deck = document.getElementById('fc-deck').value;
+  if (deck === 'due') fcQueue = getDueCards();
+  else if (deck === 'new') fcQueue = HANJA_DATA.filter(h => getMasteryLevel(h.char) === 'new');
+  else fcQueue = [...HANJA_DATA].sort(() => Math.random() - 0.5);
+
+  fcIndex = 0;
+  if (fcQueue.length === 0) {
+    document.getElementById('fc-char').textContent = '✓';
+    document.getElementById('fc-progress').textContent = 'Không có thẻ nào!';
+    return;
+  }
+  showFCCard();
+}
+
+function showFCCard() {
+  if (fcIndex >= fcQueue.length) {
+    document.getElementById('fc-char').textContent = '完';
+    document.getElementById('fc-progress').textContent = `Hoàn thành ${fcQueue.length} thẻ!`;
+    document.getElementById('fc-buttons').style.display = 'none';
+    showToast('🎉 Hoàn thành bộ thẻ!');
+    return;
+  }
+  const h = fcQueue[fcIndex];
+  document.getElementById('fc-char').textContent = h.char;
+  document.getElementById('fc-char-back').textContent = h.char;
+  document.getElementById('fc-reading').textContent = `${h.hv} · ${h.kr}`;
+  document.getElementById('fc-meaning').textContent = h.meaning;
+  document.getElementById('fc-example').textContent = h.examples[0] || '';
+  document.getElementById('fc-progress').textContent = `${fcIndex + 1} / ${fcQueue.length}`;
+  document.getElementById('fc-buttons').style.display = 'none';
+  fcFlipped = false;
+  const card = document.getElementById('flashcard');
+  card.classList.remove('flipped');
+}
+
+function flipCard() {
+  if (!fcQueue[fcIndex]) return;
+  fcFlipped = !fcFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', fcFlipped);
+  if (fcFlipped) document.getElementById('fc-buttons').style.display = 'flex';
+}
+
+function rateCard(rating) {
+  const h = fcQueue[fcIndex];
+  const d = userData[h.char];
+  const intervals = [1, 10, 1440, 4320];
+  d.due = Date.now() + intervals[rating - 1] * 60000;
+  d.level = Math.max(0, Math.min(5, d.level + (rating >= 3 ? 1 : -1)));
+  d.reps++;
+  saveUserData();
+  fcIndex++;
+  showFCCard();
+}
+
+// ==================== QUIZ ====================
+let quizQuestions = [], quizCurrent = 0, quizScore = 0, quizStartTime, quizTimer;
+
+function startMode(mode) {
+  if (mode === 'srs') {
+    showScreen('flashcard');
+    document.getElementById('fc-deck').value = 'due';
+    initFlashcard();
+  }
+}
+
+function startQuizMode(type) {
+  showScreen('quiz');
+  document.getElementById('quiz-type').value = type === 'mc' ? 'mc' : type === 'reading' ? 'reading' : type === 'meaning' ? 'mc' : 'mc';
+  startQuiz();
+}
+
+function startQuiz() {
+  document.getElementById('quiz-setup').style.display = 'none';
+  document.getElementById('quiz-area').style.display = 'block';
+  document.getElementById('quiz-result').style.display = 'none';
+
+  const type = document.getElementById('quiz-type').value;
+  const countVal = document.getElementById('quiz-count').value;
+  const scope = document.getElementById('quiz-scope').value;
+
+  let pool = [...HANJA_DATA];
+  if (scope === 'weak') pool = pool.filter(h => getMasteryLevel(h.char) === 'learning' || getMasteryLevel(h.char) === 'new');
+  if (scope === 'new') pool = pool.filter(h => getMasteryLevel(h.char) === 'new');
+  if (pool.length < 4) pool = [...HANJA_DATA];
+
+  pool = pool.sort(() => Math.random() - 0.5);
+  const count = countVal === 'all' ? pool.length : Math.min(parseInt(countVal), pool.length);
+
+  quizQuestions = pool.slice(0, count).map(h => buildQuestion(h, type, pool));
+  quizCurrent = 0; quizScore = 0;
+  quizStartTime = Date.now();
+  clearInterval(quizTimer);
+  quizTimer = setInterval(updateTimer, 1000);
+  renderQuestion();
+}
+
+function buildQuestion(h, type, pool) {
+  const wrong = pool.filter(x => x.char !== h.char).sort(() => Math.random() - 0.5).slice(0, 3);
+  let q = { char: h.char, hanja: h };
+
+  if (type === 'mixed') type = ['mc', 'reading', 'korean', 'char'][Math.floor(Math.random() * 4)];
+
+  if (type === 'char') {
+    q.prompt = `Chọn Hán tự có nghĩa: "${h.meaning}"`;
+    q.displayType = 'meaning-to-char';
+    q.displayText = h.meaning;
+    q.correctAnswer = h.char;
+    const wrongs = wrong.map(w => w.char);
+    const opts = [h.char, ...wrongs].sort(() => Math.random() - 0.5);
+    q.options = opts;
+  } else if (type === 'reading') {
+    q.prompt = 'Chọn âm Hán Việt đúng';
+    q.displayType = 'char';
+    q.correctAnswer = h.hv;
+    const opts = [h.hv, ...wrong.map(w => w.hv)].sort(() => Math.random() - 0.5);
+    q.options = opts;
+  } else if (type === 'korean') {
+    q.prompt = '한자의 한국어 음을 고르세요';
+    q.displayType = 'char';
+    q.correctAnswer = h.kr;
+    const opts = [h.kr, ...wrong.map(w => w.kr)].sort(() => Math.random() - 0.5);
+    q.options = opts;
+  } else {
+    q.prompt = 'Chọn nghĩa đúng của Hán tự';
+    q.displayType = 'char';
+    q.correctAnswer = h.meaning;
+    const opts = [h.meaning, ...wrong.map(w => w.meaning)].sort(() => Math.random() - 0.5);
+    q.options = opts;
+  }
+  return q;
+}
+
+function renderQuestion() {
+  if (quizCurrent >= quizQuestions.length) { endQuiz(); return; }
+  const q = quizQuestions[quizCurrent];
+  const pct = (quizCurrent / quizQuestions.length) * 100;
+  document.getElementById('quiz-bar').style.width = pct + '%';
+  document.getElementById('quiz-qnum').textContent = `Câu ${quizCurrent + 1} / ${quizQuestions.length}`;
+  document.getElementById('quiz-score-live').textContent = `${quizScore} điểm`;
+  document.getElementById('quiz-feedback').classList.remove('show', 'correct', 'wrong');
+  document.getElementById('quiz-next-btn').style.display = 'none';
+
+  if (q.displayType === 'meaning-to-char') {
+    document.getElementById('quiz-char').style.fontFamily = 'Noto Sans KR, sans-serif';
+    document.getElementById('quiz-char').style.fontSize = '1.4rem';
+    document.getElementById('quiz-char').textContent = q.displayText;
+  } else {
+    document.getElementById('quiz-char').style.fontFamily = "'Ma Shan Zheng', cursive";
+    document.getElementById('quiz-char').style.fontSize = '6rem';
+    document.getElementById('quiz-char').textContent = q.char;
+  }
+  document.getElementById('quiz-prompt').textContent = q.prompt;
+
+  const optContainer = document.getElementById('quiz-options');
+  optContainer.innerHTML = q.options.map(opt => {
+    const display = q.displayType === 'meaning-to-char' ?
+      `<span style="font-family:'Ma Shan Zheng',cursive;font-size:1.8rem">${opt}</span>` :
+      opt;
+    return `<button class="quiz-opt" onclick="selectAnswer('${opt.replace(/'/g,"\\'")}', this)">${display}</button>`;
+  }).join('');
+}
+
+function selectAnswer(ans, btn) {
+  const q = quizQuestions[quizCurrent];
+  const isCorrect = ans === q.correctAnswer;
+  document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+
+  document.querySelectorAll('.quiz-opt').forEach(b => {
+    const bAns = b.getAttribute('onclick')?.match(/selectAnswer\('(.+?)',/)?.[1];
+    if (bAns === q.correctAnswer) b.classList.add('correct');
+  });
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    quizScore += 10;
+    const d = userData[q.char];
+    d.level = Math.min(5, d.level + 1);
+    d.due = Date.now() + 1440 * 60000;
+    d.reps++;
+  } else {
+    btn.classList.add('wrong');
+    const d = userData[q.char];
+    d.level = Math.max(0, d.level - 1);
+    d.due = Date.now();
+  }
+
+  saveUserData();
+  q.userAnswer = ans; q.correct = isCorrect;
+
+  const fb = document.getElementById('quiz-feedback');
+  fb.className = 'quiz-feedback show ' + (isCorrect ? 'correct' : 'wrong');
+  fb.innerHTML = isCorrect ?
+    `✓ Chính xác! ${q.hanja.char} = ${q.hanja.hv} (${q.hanja.kr}) = ${q.hanja.meaning}` :
+    `✗ Sai rồi. Đáp án đúng: <strong>${q.correctAnswer}</strong>`;
+
+  document.getElementById('quiz-next-btn').style.display = 'inline-block';
+}
+
+function nextQuestion() { quizCurrent++; renderQuestion(); }
+
+function updateTimer() {
+  const elapsed = Math.floor((Date.now() - quizStartTime) / 1000);
+  const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
+  const s = String(elapsed % 60).padStart(2, '0');
+  const el = document.getElementById('quiz-timer');
+  if (el) el.textContent = `⏱ ${m}:${s}`;
+}
+
+function endQuiz() {
+  clearInterval(quizTimer);
+  document.getElementById('quiz-area').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'block';
+
+  const total = quizQuestions.length;
+  const correct = quizQuestions.filter(q => q.correct).length;
+  const pct = Math.round((correct / total) * 100);
+  const elapsed = Math.floor((Date.now() - quizStartTime) / 1000);
+  const grade = pct >= 90 ? '優秀 🎖' : pct >= 70 ? '良好 ✓' : pct >= 50 ? '普通 △' : '要努力 ✗';
+  const gradeColor = pct >= 90 ? '#1a6b3a' : pct >= 70 ? '#2e6b4f' : pct >= 50 ? '#c08020' : '#c0392b';
+
+  document.getElementById('result-grade').textContent = grade;
+  document.getElementById('result-grade').style.color = gradeColor;
+  document.getElementById('result-text').textContent = `${correct}/${total} câu đúng · ${pct}% · ${Math.floor(elapsed/60)}phút ${elapsed%60}giây`;
+
+  const wrong = quizQuestions.filter(q => !q.correct);
+  document.getElementById('result-details').innerHTML = wrong.length ?
+    `<h4 style="font-size:0.78rem;color:var(--ink-light);letter-spacing:0.15em;margin-bottom:8px">CÂU SAI CẦN ÔN LẠI</h4>
+    ${wrong.map(q=>`<span class="tag" style="font-family:'Ma Shan Zheng',cursive;font-size:1.2rem">${q.char}</span>`).join('')}` : '';
+
+  const entry = {
+    date: new Date().toLocaleString('vi-VN'),
+    type: document.getElementById('quiz-type').value,
+    total, correct, pct, grade: pct >= 90 ? '優' : pct >= 70 ? '良' : pct >= 50 ? '可' : '不可',
+    time: elapsed
+  };
+  scoreLog.unshift(entry);
+  if (scoreLog.length > 50) scoreLog = scoreLog.slice(0, 50);
+  saveLog();
+  updateStreak();
+
+  // Tự động đẩy lên qua biến cấu hình hệ thống
+  if (GOOGLE_SHEETS_WEBAPP_URL && !GOOGLE_SHEETS_WEBAPP_URL.includes("...")) {
+    sendToSheets(entry, GOOGLE_SHEETS_WEBAPP_URL);
+  }
+}
+
+function updateStreak() {
+  const today = new Date().toDateString();
+  const lastDay = localStorage.getItem('hanju_lastday');
+  let streak = parseInt(localStorage.getItem('hanju_streak') || '0');
+  if (lastDay === today) return;
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+  streak = lastDay === yesterday ? streak + 1 : 1;
+  localStorage.setItem('hanju_streak', streak);
+  localStorage.setItem('hanju_lastday', today);
+}
+
+// ==================== GOOGLE SHEETS ====================
+async function sendToSheets(entry, url) {
+  try {
+    const uName = localStorage.getItem('quiz_user_name') || 'N/A';
+    const uBirth = localStorage.getItem('quiz_user_birth') || 'N/A';
+    const uEmail = localStorage.getItem('quiz_user_email') || 'N/A';
+    const uPhone = localStorage.getItem('quiz_user_phone') || 'N/A';
+
+    const params = new URLSearchParams({
+      date: entry.date, type: entry.type, total: entry.total,
+      correct: entry.correct, pct: entry.pct, grade: entry.grade, time: entry.time,
+      name: uName, birth: uBirth, email: uEmail, phone: uPhone
+    });
+    await fetch(`${url}?${params}`, { method: 'GET', mode: 'no-cors' });
+    const el = document.getElementById('sheets-status');
+    if (el) {
+      el.className = 'sheets-status ok';
+      el.textContent = '✓ Kết quả của bạn đã được lưu trữ thành công trên máy chủ tập trung!';
+    }
+  } catch (e) {
+    console.error("Lỗi đồng bộ dữ liệu: ", e);
+  }
+}
+
+// ==================== WRITING ====================
+let wCanvas, wCtx, wDrawing = false, wLastX, wLastY, wGuideVisible = true, wCurrentIdx = 0;
+
+function initWriting() {
+  wCanvas = document.getElementById('writing-canvas');
+  wCtx = wCanvas.getContext('2d');
+  wCtx.fillStyle = 'rgba(255,255,255,0.01)'; wCtx.fillRect(0,0,300,300);
+
+  const sel = document.getElementById('writing-char-select');
+  sel.innerHTML = HANJA_DATA.map((h,i) => `<option value="${i}">${h.char} - ${h.hv} (${h.kr})</option>`).join('');
+  sel.value = wCurrentIdx;
+  setWritingChar();
+
+  ['mousedown','mousemove','mouseup','mouseleave'].forEach(e => wCanvas.addEventListener(e, handleDraw));
+  ['touchstart','touchmove','touchend'].forEach(e => wCanvas.addEventListener(e, handleTouch, {passive:false}));
+}
+
+function setWritingChar() {
+  wCurrentIdx = parseInt(document.getElementById('writing-char-select').value);
+  const h = HANJA_DATA[wCurrentIdx];
+  document.getElementById('writing-char-show').textContent = h.char;
+  document.getElementById('writing-guide').textContent = wGuideVisible ? h.char : '';
+  document.getElementById('writing-info').innerHTML = `<strong>${h.hv}</strong> · <strong>${h.kr}</strong> · ${h.meaning}<br>${h.examples.map(e=>`<small>${e}</small>`).join(' &nbsp;·&nbsp; ')}`;
+  clearCanvas();
+}
+
+function clearCanvas() {
+  wCtx.clearRect(0, 0, 300, 300);
+}
+
+function toggleGuide() {
+  wGuideVisible = !wGuideVisible;
+  const h = HANJA_DATA[wCurrentIdx];
+  document.getElementById('writing-guide').textContent = wGuideVisible ? h.char : '';
+}
+
+function updateBrush() {}
+
+function getPos(e, canvas) {
+  const r = canvas.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) };
+}
+
+function handleDraw(e) {
+  if (e.type === 'mousedown') { wDrawing = true; const p = getPos(e, wCanvas); wLastX = p.x; wLastY = p.y; }
+  if (e.type === 'mousemove' && wDrawing) { draw(getPos(e, wCanvas)); }
+  if (e.type === 'mouseup' || e.type === 'mouseleave') wDrawing = false;
+}
+
+function handleTouch(e) {
+  e.preventDefault();
+  const touch = e.touches[0] || e.changedTouches[0];
+  const fakeE = { clientX: touch.clientX, clientY: touch.clientY, type: { touchstart:'mousedown', touchmove:'mousemove', touchend:'mouseup' }[e.type] };
+  handleDraw(fakeE);
+}
+
+function draw(pos) {
+  const size = parseInt(document.getElementById('brush-size').value);
+  const color = document.getElementById('brush-color').value;
+  wCtx.beginPath();
+  wCtx.moveTo(wLastX, wLastY);
+  wCtx.lineTo(pos.x, pos.y);
+  wCtx.strokeStyle = color;
+  wCtx.lineWidth = size;
+  wCtx.lineCap = 'round';
+  wCtx.lineJoin = 'round';
+  wCtx.stroke();
+  wLastX = pos.x; wLastY = pos.y;
+}
+
+function markWritingDone() {
+  const h = HANJA_DATA[wCurrentIdx];
+  userData[h.char].level = Math.min(5, userData[h.char].level + 1);
+  userData[h.char].due = Date.now() + 1440 * 60000;
+  saveUserData();
+  showToast(`✓ Đánh dấu ${h.char} đã viết được!`);
+  nextWritingChar();
+}
+
+function nextWritingChar() {
+  wCurrentIdx = (wCurrentIdx + 1) % HANJA_DATA.length;
+  document.getElementById('writing-char-select').value = wCurrentIdx;
+  setWritingChar();
+}
+
+// ==================== PROGRESS ====================
+function renderProgress() {
+  const levels = { new:0, learning:0, review:0, mastered:0 };
+  HANJA_DATA.forEach(h => levels[getMasteryLevel(h.char)]++);
+  const total = HANJA_DATA.length;
+
+  document.getElementById('mastery-bars').innerHTML = [
+    { key: 'mastered', label: '✦ Thành thạo', color: 'var(--jade)' },
+    { key: 'review', label: '◈ Ôn tập', color: 'var(--gold)' },
+    { key: 'learning', label: '◇ Đang học', color: '#c0821f' },
+    { key: 'new', label: '○ Mới', color: 'var(--paper-dark)' },
+  ].map(({ key, label, color }) => {
+    const n = levels[key];
+    const pct = Math.round((n / total) * 100);
+    return `<div class="bar-wrap">
+      <div class="bar-label"><span>${label}</span><span>${n} (${pct}%)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+    </div>`;
+  }).join('');
+
+  const logBody = document.getElementById('score-log-body');
+  logBody.innerHTML = scoreLog.slice(0, 20).map(e => `
+    <tr>
+      <td>${e.date}</td>
+      <td>${e.type}</td>
+      <td>${e.total}</td>
+      <td>${e.correct}</td>
+      <td style="font-weight:700;color:${e.pct>=70?'var(--jade)':'var(--vermillion)'}">${e.pct}%</td>
+      <td>${e.grade}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--ink-light)">Chưa có kết quả nào</td></tr>';
+
+  const histEl = document.getElementById('history-list');
+  histEl.innerHTML = scoreLog.slice(0, 10).map(e =>
+    `<div style="font-size:0.78rem;padding:6px 0;border-bottom:1px solid var(--paper-dark)">
+      <span style="color:var(--ink-light)">${e.date.split(',')[0]}</span>
+      <span style="float:right;font-weight:700;color:${e.pct>=70?'var(--jade)':'var(--vermillion)'}">${e.pct}%</span>
+    </div>`
+  ).join('') || '<div style="color:var(--ink-light);font-size:0.8rem;padding:8px">Chưa có lịch sử</div>';
+}
+
+// ==================== UTILS ====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function exportData() {
+  const data = { userData, scoreLog, exported: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'hanju_data.json'; a.click();
+}
+
+function importData() {
+  const input = document.createElement('input'); input.type = 'file'; input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (data.userData) { userData = data.userData; saveUserData(); }
+        if (data.scoreLog) { scoreLog = data.scoreLog; saveLog(); }
+        showToast('✓ Đã nhập dữ liệu thành công!');
+        renderProgress();
+      } catch { showToast('✗ File không hợp lệ'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function resetProgress() {
+  if (confirm('Xóa toàn bộ tiến trình học tập? Hành động này không thể hoàn tác!')) {
+    userData = {}; initUserData();
+    scoreLog = []; saveLog();
+    localStorage.removeItem('quiz_user_name');
+    localStorage.removeItem('quiz_user_birth');
+    localStorage.removeItem('quiz_user_email');
+    localStorage.removeItem('quiz_user_phone');
+    showToast('✓ Đã reset hệ thống học tập!');
+    updateStats();
+  }
+}
+
+// ==================== INIT ====================
+initUserData();
+updateStats();
+renderHanjaGrid();
+
+openIntroModal();
+
+document.getElementById('modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+document.getElementById('user-info-modal').addEventListener('click', function(e) { if (e.target === this) closeUserInfoModal(); });
+</script>
+</body>
+</html>
